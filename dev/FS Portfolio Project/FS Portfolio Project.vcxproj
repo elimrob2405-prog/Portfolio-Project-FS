@@ -139,7 +139,15 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="DialogeNode.cpp" />
+    <ClCompile Include="DialogueManager.cpp" />
+    <ClCompile Include="Entity.cpp" />
     <ClCompile Include="FS Portfolio Project.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="DialogueNode.h" />
+    <ClInclude Include="DialogueManager.h" />
+    <ClInclude Include="Entity.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
