@@ -24,7 +24,7 @@ After completing the above steps, feel free to begin updating this readme where 
 
 ### Student First & Last Name
 
-Hello my name is [enter name]. I am a student from [where are you from?]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
+Hello my name is [Elijah Robertson]. I am a student from [Knoxville,TN]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
 
 <br>
 
@@ -44,8 +44,122 @@ Each week I will summarize my milestone activity and progress by writing a stand
 
 ### Week 1
 
-Replace this paragraph with your stand up for this week. Use the prompts above to summarize your most recent milestone activity and work.
+# Development Log – November 29, 2026
 
+## Progress
+
+- Corrected the repository's file structure by relocating the Visual Studio project into the required `/dev` directory.
+    
+- Resolved a compilation error caused by a stray backslash and verified successful execution.
+    
+- Established the foundations of all three classes using separate header and source files.
+    
+
+## Class Development
+
+**DialogueNode**
+
+- Stores predefined player dialogue, possible entity responses, and subsequent dialogue destinations.
+    
+- Implemented constructors and getters.
+    
+- Utilized strings and vectors to follow the Rule of Zero.
+    
+
+**DialogueManager**
+
+- Stores the collection of predefined dialogue objects and the entity being interacted with.
+    
+- Implemented initial player selection processing.
+    
+- Established communication with Entity through the Response function.
+    
+
+**Entity**
+
+- Stores the entity's name, opening dialogue, and interaction history.
+    
+- Implemented constructors and getters.
+    
+- Established response delivery and history updating.
+    
+- Records both the player's selected dialogue and the entity's response.
+    
+
+## Design Decisions
+
+- Dialogue content will be predefined, while dialogue progression will eventually adapt to previous interactions.
+    
+- Currently supporting one entity, with plans to expand the manager's entity storage into a vector.
+    
+- Entity temporarily selects the first available response. More complex response selection will be implemented later.
+    
+- Private member variables will use an underscore prefix to distinguish them from parameters.
+    
+
+## Challenges and Reflection
+
+I initially struggled with conceptualizing the architecture and understanding how the classes would communicate. I discovered that approaching system design from its overall intended behavior is more effective for me than developing individual components without understanding their purpose.
+
+Once I understood the functionality I was implementing, I encountered relatively few syntax issues. This demonstrated improvement in my familiarity with C++.
+
+## Next Development Session
+
+- Construct and populate the dialogue objects.
+    
+- Create the entity instance.
+    
+- Implement the working menu and conversation loop.
+    
+- Test response delivery and interaction history.
+    
+- Complete the remaining milestone documentation and stand-up.
+    
+
+## AI Disclosure
+
+ChatGPT was used as a programming tutor, for architectural discussion, syntax guidance, debugging assistance, limited code examples, and compiling this development log. I reviewed and directed the architectural decisions and implemented the system within Visual Studio.
+
+## November 30 — Milestone 1 Development
+
+### Progress
+
+- Implemented `main()` and established communication between all three classes.
+    
+- Implemented a functional main loop and menu system.
+    
+- Enabled player-generated dialogue through `std::getline()`.
+    
+- Successfully processed an entity response and updated conversation history.
+    
+- Tested menu selections, dialogue interaction, and program termination.
+    
+
+### Problems and Solutions
+
+- Initially encountered issues with hardcoded player dialogue.
+    
+- Implemented `std::getline()` to capture complete sentences rather than individual words.
+    
+- Resolved issues involving the output of a `void` function.
+    
+
+### Current Status
+
+All five programming requirements for Milestone 1 have been met.
+
+### Next Development Phase
+
+- Expand to multiple entities and dialogue nodes.
+    
+- Implement dynamic responses and branching dialogue.
+    
+- Retain conversation history between interactions.
+    
+
+### AI Disclosure
+
+I used ChatGPT to assist with debugging, understanding `std::getline()`, generating portions of `main()`, implementing the menu system, and organising my development documentation. I reviewed, modified, and tested the implementation myself.
 ### Week 2
 
 My next stand up will go here...
