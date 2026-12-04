@@ -2,15 +2,19 @@
 #include "DialogueNode.h"
 #include<vector>
 #include"Entity.h"
+#include <fstream>
 class DialogueManager
 {
 private:
 	std::vector<DialogueNode>_dialogues;
-	Entity _entity;//This will become a vector of entities.
+	std::vector<Entity> _entity;
+	int _currentEntity;
 public:
-	DialogueManager(std::vector<DialogueNode>dialogues, Entity entity);
+	DialogueManager(std::vector<DialogueNode>dialogues, std::vector<Entity> entity);
 	std::vector<DialogueNode> GetDialogues();
-	void ProcessInput(int selection);
+	void ProcessInput(int selection,std::string name);
+	void SaveHistory();
+	void LoadHistory();
 
 };
 

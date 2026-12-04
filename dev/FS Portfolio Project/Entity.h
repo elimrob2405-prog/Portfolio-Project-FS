@@ -14,7 +14,8 @@ public:
 	std::string GetName();
 	std::string GetOpener();
 	std::vector<std::string>GetHistory();
-	void UpdateHistory(DialogueNode inputSelected, std::string response);
-	void Response(DialogueNode inputSelected);
+	void UpdateHistory(DialogueNode inputSelected, std::string response, std::string playerName);
+	void Response(DialogueNode inputSelected, std::string playerName);
+	void SetHistory(std::vector<std::string>history);
 };
 

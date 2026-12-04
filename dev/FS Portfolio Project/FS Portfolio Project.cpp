@@ -7,6 +7,11 @@
 
 int main()
 {
+	Entity guard("Guard", "Who are you? ", {});
+	std::string input;
+	DialogueNode node0(input, { "Welcome to our village. ","Move along scum." }, {});
+	DialogueManager manager({ node0 }, { guard });
+	manager.LoadHistory();
 	while (true)
 	{
 		std::cout << "{You approach a village}\n";
@@ -18,13 +23,12 @@ int main()
 
 		if (selection == "1")
 		{
-			Entity guard("Guard", "Who are you? ", {});
 			std::cout << guard.GetOpener() << '\n';
-			std::string input;
+			
 			std::getline(std::cin, input);
-			DialogueNode node0(input, { "Welcome to our village. ","Move along scum." }, {});
-			DialogueManager manager({ node0 }, guard);
-			manager.ProcessInput(1);
+			
+			manager.ProcessInput(1,input);
+			manager.SaveHistory();
 			std::cout << "\n\n";
 		}
 		else if (selection == "2")

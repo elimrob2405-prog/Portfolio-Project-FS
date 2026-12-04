@@ -2,7 +2,7 @@
 #include "DialogueNode.h"
 #include<vector>
 #include"Entity.h"
-DialogueManager::DialogueManager(std::vector<DialogueNode>dialogues, Entity entity)
+DialogueManager::DialogueManager(std::vector<DialogueNode>dialogues, std::vector<Entity> entity)
 {
 	_dialogues = dialogues;
 	_entity = entity;
@@ -11,12 +11,52 @@ std::vector<DialogueNode>DialogueManager::GetDialogues()
 {
 	return _dialogues;
 }
-void DialogueManager::ProcessInput(int selection)
+void DialogueManager::ProcessInput(int selection,std::string name)
 {
 	DialogueNode inputSelected = _dialogues[selection - 1];
-	_entity.Response(inputSelected);
+	_entity[_currentEntity].Response(inputSelected,name);
 
 } 
+void DialogueManager::SaveHistory()
+{
+	std::ofstream file("History.txt");
+	for (size_t i = 0; i < _entity.size(); i++)
+	{
+		std::vector<std::string>history = _entity[i].GetHistory();
+		file<<_entity[i].GetName() << '\n';
+		file<<history.size() << '\n';
+		for (size_t j = 0; j < history.size(); j++)
+		{
+			file << history[j] << '\n';
+		}
+	}
+}
+void DialogueManager::LoadHistory()
+{
+	std::ifstream file("History.txt");
+	std::string line;
+	while (std::getline(file, line))
+	{
+		std::string entityName = line;
+		std::getline(file, line);
+		int historyCount = std::stoi(line);
+		std::vector<std::string> history;
+		for (size_t i = 0; i < historyCount; i++)
+		{
+			std::getline(file, line);
+			history.push_back(line);
+		}
+		for (size_t i = 0; i < _entity.size(); i++)
+		{
+			if (_entity[i].GetName() == entityName)
+			{
+				_entity[i].SetHistory(history);
+				break;
+			}
+		}
+	}
+}
+
 	
 
 	
