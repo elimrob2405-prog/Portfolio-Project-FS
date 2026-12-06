@@ -1,17 +1,23 @@
 #pragma once
 #include <string>
 #include<vector>
+struct DialogueResponse
+{
+	std::string response;
+	std::string condition;
+	int nextDialogue;
+
+};
 class DialogueNode
 {
 private:
 	std::string _input;
-	std::vector<std::string>_respond;
-	std::vector<int>_nextDialogue;
+	std::vector<DialogueResponse>_respond;
 public:
 	DialogueNode();
-	DialogueNode(std::string input, std::vector<std::string>respond, std::vector<int>nextDialogue);
+	DialogueNode(std::string input, std::vector<DialogueResponse>respond);
 	std::string GetInput();
-	std::vector<std::string>GetRespond();
-	std::vector<int>GetnextDialogue();
+	std::vector<DialogueResponse>GetRespond();
+	
 
 };

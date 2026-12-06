@@ -162,7 +162,13 @@ All five programming requirements for Milestone 1 have been met.
 I used ChatGPT to assist with debugging, understanding `std::getline()`, generating portions of `main()`, implementing the menu system, and organising my development documentation. I reviewed, modified, and tested the implementation myself.
 ### Week 2
 
-My next stand up will go here...
+This week, I focused on expanding the functionality of my dialogue system and addressing the feedback I received from Milestone 1. I resolved the object lifetime issue by ensuring that the DialogueManager and entities persist throughout the program rather than being recreated during each encounter.
+
+I refactored the system to accommodate multiple entities in the future, although the guard remains the only implemented entity. I also implemented file input and output, allowing interaction history to persist between program sessions. The guard can now recognize returning players even after restarting the application.
+
+Throughout development, I encountered several challenges involving vectors, class communication, and loading saved information. I worked through these issues using debugging and testing while improving the structure of the system.
+
+Moving forward, I want to continue refining the existing functionality and improving the overall user experience while maintaining the system's expandability.
 
 ### Week 3
 
