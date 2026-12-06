@@ -12,7 +12,7 @@ private:
 public:
 	DialogueManager(std::vector<DialogueNode>dialogues, std::vector<Entity> entity);
 	std::vector<DialogueNode> GetDialogues();
-	void ProcessInput(int selection,std::string name);
+	void ProcessInput(int selection,std::string name, bool aggression);
 	void SaveHistory();
 	void LoadHistory();
 

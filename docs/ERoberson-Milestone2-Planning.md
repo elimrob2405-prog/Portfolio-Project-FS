@@ -139,10 +139,10 @@ How will you make your program easier to use this week?
 
 List the tasks you plan to create as GitHub Issues:
 
-- [ ] Expand entity interaction memory.
-- [ ] Implement memory-based response selection.
-- [ ] Expand dynamic dialogue branching.
-- [ ] Test and debug integrated functionality.
+- [x] Expand entity interaction memory.
+- [x] Implement memory-based response selection.
+- [x] Expand dynamic dialogue branching.
+- [x] Test and debug integrated functionality.
 
 ---
 

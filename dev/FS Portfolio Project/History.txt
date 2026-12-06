@@ -1,14 +1,110 @@
 Guard
-12
+108
 
-Welcome to our village. 
+You've been slapped... 
+
+true
+
+You were arrested...
+
+true
+
+Welcome to our village... I'll be watching. 
 eli
+false
 
-Welcome to our village. 
-fbi
+Oh it's you!
+eli
+false
 
-Welcome to our village. 
-god
+A sight for sore eyes!
+eli
+false
 
-Welcome to our village. 
-fbi
+You've been slapped... 
+eli
+true
+
+Move along scum. 
+eli
+false
+
+Welcome to our village... I'll be watching. 
+Freya
+false
+
+Oh it's you!
+Freya
+false
+
+A sight for sore eyes!
+Freya
+false
+
+Welcome to our village... I'll be watching. 
+odin
+false
+
+Oh it's you!
+odin
+false
+
+A sight for sore eyes!
+odin
+false
+
+Welcome to our village... I'll be watching. 
+thor
+false
+
+Oh it's you!
+thor
+false
+
+A sight for sore eyes!
+thor
+false
+
+Oh it's you!
+thor
+false
+
+A sight for sore eyes!
+thor
+false
+
+Oh it's you!
+thor
+false
+
+A sight for sore eyes!
+thor
+false
+
+You've been slapped... 
+thor
+true
+
+Move along scum. 
+thor
+false
+
+Welcome to our village... I'll be watching. 
+loki
+false
+
+Oh it's you!
+loki
+false
+
+A sight for sore eyes!
+loki
+false
+
+You've been slapped... 
+loki
+true
+
+Move along scum. 
+loki
+false

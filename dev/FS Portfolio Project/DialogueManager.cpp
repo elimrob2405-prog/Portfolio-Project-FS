@@ -11,10 +11,23 @@ std::vector<DialogueNode>DialogueManager::GetDialogues()
 {
 	return _dialogues;
 }
-void DialogueManager::ProcessInput(int selection,std::string name)
+void DialogueManager::ProcessInput(int selection,std::string name,bool aggression)
 {
 	DialogueNode inputSelected = _dialogues[selection - 1];
-	_entity[_currentEntity].Response(inputSelected,name);
+	DialogueResponse selectedResponse= _entity[_currentEntity].Response(inputSelected,name,aggression);
+	while (selectedResponse.nextDialogue != -1)
+	{
+		if (selectedResponse.nextDialogue < _dialogues.size())
+		{
+			inputSelected = _dialogues[selectedResponse.nextDialogue];
+			if(selectedResponse.condition=="hostile")
+			{
+				aggression = true;
+			}
+			selectedResponse = _entity[_currentEntity].Response(inputSelected, name, aggression);
+		}
+	}
+		
 
 } 
 void DialogueManager::SaveHistory()
