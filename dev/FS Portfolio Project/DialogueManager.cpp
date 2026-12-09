@@ -2,6 +2,7 @@
 #include "DialogueNode.h"
 #include<vector>
 #include"Entity.h"
+#include<iostream>
 DialogueManager::DialogueManager(std::vector<DialogueNode>dialogues, std::vector<Entity> entity)
 {
 	_dialogues = dialogues;
@@ -53,7 +54,16 @@ void DialogueManager::LoadHistory()
 	{
 		std::string entityName = line;
 		std::getline(file, line);
-		int historyCount = std::stoi(line);
+		int historyCount;
+		try
+		{
+			historyCount = std::stoi(line);
+		}
+		catch (const std::exception& e)
+		{
+			std::cout << "!!!History file corrupted!!!\n";
+			break;
+		}
 		std::vector<std::string> history;
 		for (size_t i = 0; i < historyCount; i++)
 		{
