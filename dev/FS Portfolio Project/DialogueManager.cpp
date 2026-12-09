@@ -20,12 +20,13 @@ void DialogueManager::ProcessInput(int selection,std::string name,bool aggressio
 		if (selectedResponse.nextDialogue < _dialogues.size())
 		{
 			inputSelected = _dialogues[selectedResponse.nextDialogue];
-			if(selectedResponse.condition=="hostile")
+			if (selectedResponse.condition == "hostile")
 			{
 				aggression = true;
 			}
 			selectedResponse = _entity[_currentEntity].Response(inputSelected, name, aggression);
 		}
+		else break;
 	}
 		
 

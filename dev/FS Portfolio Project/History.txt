@@ -1,5 +1,5 @@
 Guard
-144
+160
 
 You've been slapped... 
 
@@ -143,4 +143,20 @@ true
 
 Move along scum. 
 chat
+false
+
+Welcome to our village... I'll be watching. 
+freya
+false
+
+Oh it's you!
+freya
+false
+
+Oh it's you!
+freya
+false
+
+A sight for sore eyes!
+freya
 false
