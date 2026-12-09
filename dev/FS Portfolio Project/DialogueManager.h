@@ -8,7 +8,7 @@ class DialogueManager
 private:
 	std::vector<DialogueNode>_dialogues;
 	std::vector<Entity> _entity;
-	int _currentEntity=0;//Will change if/when multiple entities added.
+	Entity* _currentEntity = nullptr;
 public:
 	DialogueManager(std::vector<DialogueNode>dialogues, std::vector<Entity> entity);
 	std::vector<DialogueNode> GetDialogues();

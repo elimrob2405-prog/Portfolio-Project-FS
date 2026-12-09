@@ -2,6 +2,7 @@
 #include "DialogueNode.h"
 #include"Entity.h"
 #include<string>
+#include<cctype>
 
 #include <iostream>
 
@@ -37,6 +38,20 @@ int main()
 			std::cout << guard.GetOpener() << '\n';
 			
 			std::getline(std::cin, input);
+			bool flag = true;
+			for (unsigned char character : input)
+			{
+				if (!std::isalpha(character))
+				{
+					std::cout << "Invalid name.\n";
+					flag = false;
+					break;
+				}
+			}
+			if(flag==false)
+			{
+				continue;
+			}
 			
 			manager.ProcessInput(1,input,false);
 			manager.SaveHistory();

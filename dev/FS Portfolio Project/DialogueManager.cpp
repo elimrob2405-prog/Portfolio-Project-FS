@@ -7,6 +7,11 @@ DialogueManager::DialogueManager(std::vector<DialogueNode>dialogues, std::vector
 {
 	_dialogues = dialogues;
 	_entity = entity;
+	
+	if (!_entity.empty())
+	{
+		_currentEntity = &_entity[0];//Will become iterative with multiple entities.
+	}
 }
 std::vector<DialogueNode>DialogueManager::GetDialogues()
 {
@@ -14,8 +19,12 @@ std::vector<DialogueNode>DialogueManager::GetDialogues()
 }
 void DialogueManager::ProcessInput(int selection,std::string name,bool aggression)
 {
+	if (_currentEntity == nullptr)
+	{
+		return;
+	}
 	DialogueNode inputSelected = _dialogues[selection - 1];
-	DialogueResponse selectedResponse= _entity[_currentEntity].Response(inputSelected,name,aggression);
+	DialogueResponse selectedResponse= _currentEntity->Response(inputSelected,name,aggression);
 	while (selectedResponse.nextDialogue != -1)
 	{
 		if (selectedResponse.nextDialogue < _dialogues.size())
@@ -25,7 +34,7 @@ void DialogueManager::ProcessInput(int selection,std::string name,bool aggressio
 			{
 				aggression = true;
 			}
-			selectedResponse = _entity[_currentEntity].Response(inputSelected, name, aggression);
+			selectedResponse = _currentEntity->Response(inputSelected, name, aggression);
 		}
 		else break;
 	}

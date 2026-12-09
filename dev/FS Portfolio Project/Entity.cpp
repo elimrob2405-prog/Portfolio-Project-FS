@@ -38,6 +38,7 @@ DialogueResponse Entity::Response(DialogueNode inputSelected, std::string player
 	bool hasMetPlayer = false;
 	bool wasAggressive = false;
 	int responseIndex = 0;
+
 	for (size_t i = 2; i <_history.size() ; i+=4)
 	{
 		if (_history[i] == playerName)
