@@ -1,5 +1,5 @@
 Guard
-108
+144
 
 You've been slapped... 
 
@@ -107,4 +107,40 @@ true
 
 Move along scum. 
 loki
+false
+
+Welcome to our village... I'll be watching. 
+History
+false
+
+Welcome to our village... I'll be watching. 
+chat
+false
+
+Oh it's you!
+chat
+false
+
+A sight for sore eyes!
+chat
+false
+
+Oh it's you!
+chat
+false
+
+A sight for sore eyes!
+chat
+false
+
+You've been slapped... 
+chat
+true
+
+You were arrested...
+chat
+true
+
+Move along scum. 
+chat
 false
