@@ -172,7 +172,30 @@ Moving forward, I want to continue refining the existing functionality and impro
 
 ### Week 3
 
-Stay tuned, this stand up is coming soon...
+Week 3 Stand-Up
+
+This week, I focused on improving the stability and reliability of my existing dialogue system based on the feedback I received from Milestone 2.
+
+I have completed five of my seven planned development tasks:
+
+- Implemented player name validation.
+    
+- Implemented pointer usage by converting `_currentEntity` into an Entity pointer.
+    
+- Addressed current entity initialization.
+    
+- Fixed invalid dialogue termination to prevent potential infinite loops.
+    
+- Implemented handling for invalid history file data.
+    
+
+I also tested file accessibility while the program was running to ensure that there were no apparent file-locking issues.
+
+My two remaining tasks are improving memory retention and reviewing the readability and organization of my existing code.
+
+My biggest focus this week has been developing my independent programming and debugging capabilities. Rather than expanding the system with additional entities and relationship mechanics, I have prioritized refining existing functionality and establishing a more reliable foundation for future development.
+
+I also received valuable peer feedback regarding implementing a dialogue validation system at program initialization. I intend to explore this technique during future development to identify invalid dialogue destinations before gameplay begins.
 
 ### Week 4
 

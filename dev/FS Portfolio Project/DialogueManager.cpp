@@ -2,10 +2,16 @@
 #include "DialogueNode.h"
 #include<vector>
 #include"Entity.h"
+#include<iostream>
 DialogueManager::DialogueManager(std::vector<DialogueNode>dialogues, std::vector<Entity> entity)
 {
 	_dialogues = dialogues;
 	_entity = entity;
+	
+	if (!_entity.empty())
+	{
+		_currentEntity = &_entity[0];//Will become iterative with multiple entities.
+	}
 }
 std::vector<DialogueNode>DialogueManager::GetDialogues()
 {
@@ -13,19 +19,24 @@ std::vector<DialogueNode>DialogueManager::GetDialogues()
 }
 void DialogueManager::ProcessInput(int selection,std::string name,bool aggression)
 {
+	if (_currentEntity == nullptr)
+	{
+		return;
+	}
 	DialogueNode inputSelected = _dialogues[selection - 1];
-	DialogueResponse selectedResponse= _entity[_currentEntity].Response(inputSelected,name,aggression);
+	DialogueResponse selectedResponse= _currentEntity->Response(inputSelected,name,aggression);
 	while (selectedResponse.nextDialogue != -1)
 	{
 		if (selectedResponse.nextDialogue < _dialogues.size())
 		{
 			inputSelected = _dialogues[selectedResponse.nextDialogue];
-			if(selectedResponse.condition=="hostile")
+			if (selectedResponse.condition == "hostile")
 			{
 				aggression = true;
 			}
-			selectedResponse = _entity[_currentEntity].Response(inputSelected, name, aggression);
+			selectedResponse = _currentEntity->Response(inputSelected, name, aggression);
 		}
+		else break;
 	}
 		
 
@@ -52,7 +63,16 @@ void DialogueManager::LoadHistory()
 	{
 		std::string entityName = line;
 		std::getline(file, line);
-		int historyCount = std::stoi(line);
+		int historyCount;
+		try
+		{
+			historyCount = std::stoi(line);
+		}
+		catch (const std::exception& e)
+		{
+			std::cout << "!!!History file corrupted!!!\n";
+			break;
+		}
 		std::vector<std::string> history;
 		for (size_t i = 0; i < historyCount; i++)
 		{
