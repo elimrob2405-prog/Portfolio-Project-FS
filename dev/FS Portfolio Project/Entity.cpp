@@ -41,14 +41,16 @@ DialogueResponse Entity::Response(DialogueNode inputSelected, std::string player
 
 	for (size_t i = 2; i <_history.size() ; i+=4)
 	{
-		if (_history[i] == playerName)
+		if (_history[i] == playerName&&!playerName.empty())
 		{
 			hasMetPlayer = true;
-			if (_history[i+1]=="true")
+			if (_history[i + 1] == "true")
 			{
 				wasAggressive = true;
 				break;
 			}
+			
+			
 			
 		}
 	}
@@ -74,7 +76,7 @@ DialogueResponse Entity::Response(DialogueNode inputSelected, std::string player
 	UpdateHistory(inputSelected, response,playerName,aggression);
 	if (!hasMetPlayer)
 	{
-		std::cout << GetName() << " will remember this.";
+		std::cout <<"(" << GetName() << " will remember this.)\n";
 	}
 
 	return inputSelected.GetRespond()[responseIndex];
@@ -82,4 +84,8 @@ DialogueResponse Entity::Response(DialogueNode inputSelected, std::string player
 void Entity::SetHistory(std::vector<std::string>history)
 {
 	_history = history;
+}
+void Entity::AssignPlayerName(std::string name)
+{
+	_history[_history.size()-2] = name;
 }
