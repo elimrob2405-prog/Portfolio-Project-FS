@@ -24,6 +24,7 @@ int main()
 		});
 	DialogueManager manager({ node0,node1,node2}, { guard });
 	manager.LoadHistory();
+	bool hasName = false;
 	while (true)
 	{
 		std::cout << "{You approach a village}\n";
@@ -38,29 +39,96 @@ int main()
 			std::cout << guard.GetOpener() << '\n';
 			
 			std::getline(std::cin, input);
+			if (input.empty() == true)
+			{
+				std::cout << "Invalid name.\n";
+				continue;
+			}
+			bool hasletter = false;
 			bool flag = true;
 			for (unsigned char character : input)
 			{
-				if (!std::isalpha(character))
+				if (character == '\'' || character ==   ' ' || character ==  '-')
+				{
+					flag = true;
+				}
+				else if (std::isalpha(character))
+				{
+					hasletter = true;
+				}
+				else if (!std::isalpha(character))
 				{
 					std::cout << "Invalid name.\n";
 					flag = false;
 					break;
 				}
 			}
-			if(flag==false)
+			if (flag == false)
 			{
 				continue;
 			}
+			if (hasletter==false)
+			{
+				std::cout << "Invalid name.\n";
+				continue;
+			}
+			
 			
 			manager.ProcessInput(1,input,false);
+			std::cout << " \n* You leave the village *\n";
 			manager.SaveHistory();
-			std::cout << "\n\n";
+			std::cout << "\n";
 			
 		}
 		else if (selection == "2")
 		{
 			manager.ProcessInput(2, input, true);
+			std::cout << "\n";
+			if (hasName == false)
+			{
+				std::cout << guard.GetOpener() << '\n';
+				std::getline(std::cin, input);
+				manager.RecordPlayerName(input);
+				if (input.empty() == true)
+				{
+					std::cout << "Invalid name.\n";
+					continue;
+				}
+				bool hasletter = false;
+				bool flag = true;
+				for (unsigned char character : input)
+				{
+					if (character == '\'' || character == ' ' || character == '-')
+					{
+						flag = true;
+					}
+					else if (std::isalpha(character))
+					{
+						hasletter = true;
+					}
+					else if (!std::isalpha(character))
+					{
+						std::cout << "Invalid name.\n";
+						flag = false;
+						break;
+					}
+				}
+				if (flag == false)
+				{
+					continue;
+				}
+				if (hasletter == false)
+				{
+					std::cout << "Invalid name.\n";
+					continue;
+				}
+				hasName = true;
+			}
+			std::cout << "Leave!\n";
+			manager.SaveHistory();
+			
+			
+			
 		}
 		else if (selection == "3")
 		{
