@@ -85,4 +85,14 @@ I also received valuable peer feedback regarding implementing a dialogue validat
 
 ### Week 4
 
-My final stand up...
+**Week 4 End-of-Week Stand-Up**
+
+**Overview:** This week, I completed development of my dialogue system, focusing on resolving remaining issues and addressing instructor feedback.
+
+**Project Wrap-Up:** I addressed player name validation, hostile dialogue player identification, memory retention, and loaded history validation. I also focused on code readability and final testing.
+
+**Challenges:** My biggest challenge this week was resolving issues involving interconnected systems. Invalid player information could affect both persistent memory and future dialogue. I approached these issues by testing individual interactions and identifying where invalid information entered the system.
+
+**Biggest Takeaway:** The most valuable thing I learned throughout this course was how to establish a structured development workflow using GitHub Issues and Project Boards. Breaking larger features into manageable tasks has become a natural part of my development process.
+
+**Future Development:** I intend to continue developing this dialogue system for implementation in future game projects. I would like to expand entity memory beyond hostile interactions to support dynamic relationships, recognition, and dialogue that evolves based on previous player interactions.
