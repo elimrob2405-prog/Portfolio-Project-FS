@@ -76,8 +76,17 @@ void DialogueManager::LoadHistory()
 		std::vector<std::string> history;
 		for (size_t i = 0; i < historyCount; i++)
 		{
-			std::getline(file, line);
-			history.push_back(line);
+			if (std::getline(file, line))
+			{
+				history.push_back(line);
+			}
+			else break;
+
+		}
+		if (history.size() != historyCount)
+		{
+			std::cout << "!!!History file corrupted!!!\n";
+			break;
 		}
 		for (size_t i = 0; i < _entity.size(); i++)
 		{
@@ -88,6 +97,10 @@ void DialogueManager::LoadHistory()
 			}
 		}
 	}
+}
+void DialogueManager::RecordPlayerName(std::string name)
+{
+	_currentEntity->AssignPlayerName(name);
 }
 
 	

@@ -15,6 +15,6 @@ public:
 	void ProcessInput(int selection,std::string name, bool aggression);
 	void SaveHistory();
 	void LoadHistory();
-
+	void RecordPlayerName(std::string name);
 };
 
